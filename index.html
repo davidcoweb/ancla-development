@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancla Development — Sitios web para restaurantes en Puebla | $8,000 MXN</title>
+<meta name="description" content="Diseñamos tu sitio web profesional en 15 días. Especialistas en restaurantes y cafeterías en Puebla. $8,000 MXN pago único, 1 año de soporte incluido.">
+<meta property="og:title" content="Ancla Development — Sitios web para restaurantes en Puebla">
+<meta property="og:description" content="Diseñamos tu sitio web profesional en 15 días. $8,000 MXN pago único, 1 año de soporte incluido. Especialistas en restaurantes y cafeterías en Puebla.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Josefin+Sans:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#0D0D0D;color:#F5F0E8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.no-scroll{overflow:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:inherit}
+input,select,textarea{font-family:inherit}
+
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root{
+  --ag-bg:#0D0D0D;
+  --ag-accent:#E8622A;
+  --ag-cream:#F5F0E8;
+  --ag-gray:#888;
+  --ag-card-bg:#161616;
+  --ag-red-soft:#D94F4F;
+}
+
+/* ============================================================
+   SCROLL REVEAL SYSTEM
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.stagger-1{transition-delay:0ms}
+.stagger-2{transition-delay:120ms}
+.stagger-3{transition-delay:240ms}
+.stagger-4{transition-delay:360ms}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.ag-container{max-width:1200px;margin:0 auto;padding:0 24px}
+.ag-section{padding:100px 0}
+.ag-section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;margin-bottom:12px}
+.ag-section-sub{color:var(--ag-gray);font-size:1rem;margin-bottom:48px;font-weight:300}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.ag-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:background .3s,padding .3s,backdrop-filter .3s}
+.ag-nav.scrolled{background:rgba(13,13,13,.92);backdrop-filter:blur(16px);padding:14px 0;border-bottom:1px solid rgba(245,240,232,.06)}
+.ag-nav .ag-container{display:flex;justify-content:space-between;align-items:center}
+.ag-nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.ag-nav-logo span{color:var(--ag-accent)}
+.ag-nav-logo svg{width:32px;height:32px;flex-shrink:0}
+.ag-nav-links{display:flex;gap:32px}
+.ag-nav-links a{font-size:.88rem;font-weight:400;color:rgba(245,240,232,.6);transition:color .25s;letter-spacing:.03em}
+.ag-nav-links a:hover{color:var(--ag-cream)}
+.ag-nav-toggle{display:none;background:none}
+.ag-nav-toggle span{display:block;width:24px;height:2px;background:var(--ag-cream);margin:5px 0;transition:.3s}
+@media(max-width:768px){
+  .ag-nav-links{position:fixed;top:0;right:-100%;width:75%;height:100vh;background:#111;flex-direction:column;padding:80px 40px;gap:28px;transition:right .35s ease;z-index:200}
+  .ag-nav-links.open{right:0}
+  .ag-nav-links a{font-size:1.1rem;color:var(--ag-cream)}
+  .ag-nav-toggle{display:block;z-index:250}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.ag-hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.ag-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(232,98,42,.04) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(232,98,42,.03) 0%,transparent 50%),repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(245,240,232,.012) 40px,rgba(245,240,232,.012) 41px);pointer-events:none}
+.ag-hero-content{position:relative;z-index:2}
+.ag-hero-logo{width:clamp(80px,15vw,140px);height:auto;margin-bottom:24px;opacity:0;transform:translateY(40px);animation:agFadeUp .8s ease-out forwards}
+.ag-hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,9vw,7rem);font-weight:900;line-height:.95;letter-spacing:-.03em;margin-bottom:20px;opacity:0;transform:translateY(40px);animation:agFadeUp .8s ease-out forwards}
+.ag-hero h1 span{color:var(--ag-accent)}
+.ag-hero-tagline{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--ag-gray);font-weight:300;margin-bottom:48px;opacity:0;transform:translateY(30px);animation:agFadeUp .8s ease-out .2s forwards}
+@keyframes agFadeUp{to{opacity:1;transform:translateY(0)}}
+
+.ag-btn{display:inline-block;padding:16px 40px;border-radius:60px;font-weight:500;font-size:.95rem;letter-spacing:.02em;transition:transform .2s,box-shadow .2s,background .2s}
+.ag-btn-accent{background:var(--ag-accent);color:#fff}
+.ag-btn-accent:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(232,98,42,.35)}
+.ag-btn-outline{border:1.5px solid rgba(245,240,232,.25);color:var(--ag-cream);background:transparent}
+.ag-btn-outline:hover{border-color:var(--ag-accent);color:var(--ag-accent)}
+.ag-hero .ag-btn{opacity:0;transform:translateY(20px);animation:agFadeUp .8s ease-out .4s forwards}
+
+/* ============================================================
+   SECTION 1c — PAIN / PROBLEM
+   ============================================================ */
+.ag-pain{padding:100px 0 60px}
+.ag-pain .ag-section-title,.ag-pain .ag-section-sub{text-align:center}
+.ag-pain .ag-section-sub{max-width:600px;margin-left:auto;margin-right:auto}
+.ag-pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px}
+.ag-pain-card{background:var(--ag-card-bg);border:1px solid rgba(217,79,79,.15);border-radius:16px;padding:36px 28px;transition:transform .2s,box-shadow .2s,border-color .3s}
+.ag-pain-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);border-color:rgba(217,79,79,.35)}
+.ag-pain-icon{width:44px;height:44px;margin-bottom:18px}
+.ag-pain-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:10px;color:var(--ag-cream)}
+.ag-pain-card p{font-size:.9rem;line-height:1.7;color:rgba(245,240,232,.6)}
+.ag-pain-cta{text-align:center;font-size:1rem;color:var(--ag-gray);font-weight:500}
+.ag-pain-cta a{color:var(--ag-accent);transition:color .25s}
+.ag-pain-cta a:hover{color:#fff}
+@media(max-width:768px){.ag-pain-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   SERVICIOS
+   ============================================================ */
+.ag-pricing-card{background:var(--ag-accent);border-radius:20px;padding:56px 48px;text-align:center;margin-bottom:60px}
+.ag-pricing-card h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:#fff;margin-bottom:8px}
+.ag-pricing-card .subtitle{font-size:1.15rem;font-weight:400;color:rgba(255,255,255,.85);margin-bottom:16px}
+.ag-pricing-card p{color:rgba(255,255,255,.75);max-width:600px;margin:0 auto 32px;line-height:1.7;font-size:.95rem}
+.ag-pricing-card .ag-btn{background:#fff;color:var(--ag-accent);font-weight:600}
+.ag-pricing-card .ag-btn:hover{box-shadow:0 8px 30px rgba(0,0,0,.25)}
+
+.ag-features{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:60px}
+.ag-feature{background:var(--ag-card-bg);border-radius:16px;padding:36px 24px;text-align:center;border:1px solid rgba(245,240,232,.06);transition:border-color .3s,transform .2s,box-shadow .2s}
+.ag-feature:hover{border-color:rgba(232,98,42,.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.ag-feature-icon{width:48px;height:48px;margin:0 auto 16px;color:var(--ag-accent)}
+.ag-feature h4{font-size:.95rem;font-weight:500;line-height:1.5}
+@media(max-width:768px){.ag-features{grid-template-columns:repeat(2,1fr)}.ag-pricing-card{padding:40px 24px}}
+@media(max-width:480px){.ag-features{grid-template-columns:1fr}}
+
+/* Mantenimiento */
+.ag-maint{background:#111;border:1px solid rgba(245,240,232,.08);border-radius:20px;padding:48px;display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start;transition:border-color .3s}
+.ag-maint:hover{border-color:rgba(232,98,42,.35)}
+.ag-maint-left h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:20px}
+.ag-maint-freq{display:flex;flex-direction:column;gap:12px}
+.ag-maint-freq div{display:flex;justify-content:space-between;padding:12px 16px;background:rgba(245,240,232,.04);border-radius:10px;font-size:.9rem}
+.ag-maint-freq span:last-child{color:var(--ag-accent);font-weight:600}
+.ag-maint-checks{list-style:none}
+.ag-maint-checks li{padding:10px 0;font-size:.92rem;color:rgba(245,240,232,.8);display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(245,240,232,.05)}
+.ag-maint-checks li:last-child{border:none}
+.ag-maint-checks .check-icon{color:var(--ag-accent);flex-shrink:0;margin-top:2px}
+.ag-maint-note{margin-top:20px;font-size:.8rem;color:var(--ag-gray);font-style:italic}
+@media(max-width:768px){.ag-maint{grid-template-columns:1fr;padding:32px 24px;gap:32px}}
+
+/* ============================================================
+   PORTAFOLIO
+   ============================================================ */
+.ag-portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.ag-portfolio-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;cursor:pointer}
+.ag-portfolio-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ag-portfolio-card:hover img{transform:scale(1.06)}
+.ag-portfolio-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:36px;transition:background .3s}
+.ag-portfolio-card:hover .ag-portfolio-card-overlay{background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 60%)}
+.ag-portfolio-card h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px}
+.ag-portfolio-card .tag{font-size:.82rem;color:rgba(245,240,232,.6);margin-bottom:20px;letter-spacing:.05em}
+.ag-portfolio-card .ag-btn{align-self:flex-start;padding:12px 28px;font-size:.85rem}
+@media(max-width:768px){.ag-portfolio-grid{grid-template-columns:1fr}.ag-portfolio-card{aspect-ratio:16/11}}
+
+/* ============================================================
+   PROCESO DE TRABAJO
+   ============================================================ */
+.ag-process{padding:100px 0}
+.ag-process .ag-section-title,.ag-process .ag-section-sub{text-align:center}
+.ag-process .ag-section-sub{max-width:600px;margin-left:auto;margin-right:auto}
+.ag-process-steps{display:flex;justify-content:space-between;align-items:flex-start;position:relative;margin-bottom:48px;gap:16px}
+.ag-process-steps::before{content:'';position:absolute;top:32px;left:64px;right:64px;height:2px;background-image:repeating-linear-gradient(to right,var(--ag-accent) 0px,var(--ag-accent) 6px,transparent 6px,transparent 14px);background-size:200% 100%;animation:dashMove 12s linear infinite;z-index:0}
+@keyframes dashMove{0%{background-position:0% 0}100%{background-position:-200% 0}}
+.ag-step{flex:1;text-align:center;position:relative;z-index:1}
+.ag-step-number{width:64px;height:64px;border-radius:50%;background:var(--ag-accent);color:#fff;font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 20px rgba(232,98,42,.3)}
+.ag-step-emoji{font-size:1.5rem;margin-bottom:8px}
+.ag-step h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.ag-step p{font-size:.85rem;line-height:1.65;color:var(--ag-gray);max-width:220px;margin:0 auto}
+.ag-process-cta{text-align:center}
+@media(max-width:768px){
+  .ag-process-steps{flex-direction:column;align-items:center;gap:40px}
+  .ag-process-steps::before{top:0;bottom:0;left:31px;right:auto;width:2px;height:100%;background-image:repeating-linear-gradient(to bottom,var(--ag-accent) 0px,var(--ag-accent) 6px,transparent 6px,transparent 14px);background-size:100% 200%;animation:dashMoveV 12s linear infinite}
+  @keyframes dashMoveV{0%{background-position:0 0%}100%{background-position:0 -200%}}
+  .ag-step{display:flex;align-items:flex-start;text-align:left;gap:20px;width:100%}
+  .ag-step-number{margin:0;flex-shrink:0}
+  .ag-step p{max-width:none}
+}
+
+/* ============================================================
+   POR QUÉ ELEGIRNOS
+   ============================================================ */
+.ag-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ag-why-item{padding:40px 32px;background:var(--ag-card-bg);border-radius:16px;border:1px solid rgba(245,240,232,.06);text-align:center;transition:transform .2s,box-shadow .2s}
+.ag-why-item:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.ag-why-item .number{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--ag-accent);margin-bottom:12px}
+.ag-why-item h4{font-size:1rem;font-weight:500;line-height:1.6;color:rgba(245,240,232,.85)}
+@media(max-width:768px){.ag-why-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+.ag-faq{padding:100px 0;background:#111}
+.ag-faq .ag-section-title,.ag-faq .ag-section-sub{text-align:center}
+.ag-faq-list{max-width:800px;margin:0 auto}
+.ag-faq-item{border-bottom:1px solid rgba(245,240,232,.08)}
+.ag-faq-item:first-child{border-top:1px solid rgba(245,240,232,.08)}
+.ag-faq-q{width:100%;background:none;color:var(--ag-cream);padding:24px 0;font-size:1.05rem;font-weight:500;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .25s}
+.ag-faq-q:hover{color:var(--ag-accent)}
+.ag-faq-icon{width:28px;height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--ag-accent);transition:transform .3s ease;font-weight:300}
+.ag-faq-item.open .ag-faq-icon{transform:rotate(45deg)}
+.ag-faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.ag-faq-item.open .ag-faq-a{max-height:300px}
+.ag-faq-a-inner{padding:0 0 24px;font-size:.92rem;line-height:1.8;color:rgba(245,240,232,.6)}
+
+/* ============================================================
+   GUARANTEE BAND
+   ============================================================ */
+.ag-guarantee{background:var(--ag-accent);padding:56px 24px}
+.ag-guarantee-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:28px;text-align:left}
+.ag-guarantee-shield{flex-shrink:0}
+.ag-guarantee-shield svg{width:56px;height:56px}
+.ag-guarantee h2{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:700;color:#fff;line-height:1.5;margin-bottom:8px}
+.ag-guarantee .sub{font-size:.85rem;color:rgba(255,255,255,.7);font-style:italic}
+@media(max-width:768px){.ag-guarantee-inner{flex-direction:column;text-align:center}}
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+.ag-contact{text-align:center;padding:100px 0 60px}
+.ag-contact p{font-size:1.1rem;color:var(--ag-gray);margin-bottom:32px}
+.ag-contact .ag-btn-accent{font-size:1.05rem;padding:18px 48px}
+.ag-contact-email{margin-top:20px;font-size:.9rem;color:var(--ag-gray)}
+.ag-contact-email a{color:var(--ag-accent)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.ag-footer{border-top:1px solid rgba(245,240,232,.08);padding:40px 0;text-align:center;font-size:.85rem;color:var(--ag-gray)}
+.ag-footer-brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--ag-cream);margin-bottom:8px}
+.ag-footer-links{margin-top:16px;display:flex;justify-content:center;gap:24px}
+.ag-footer-links a{color:var(--ag-gray);transition:color .25s}
+.ag-footer-links a:hover{color:var(--ag-accent)}
+
+/* ============================================================
+   DEMO OVERLAY — SHARED
+   ============================================================ */
+.demo-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:500;transform:translateX(100%);transition:transform .4s ease-in-out;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.demo-overlay.active{transform:translateX(0)}
+.demo-close{position:fixed;top:20px;right:24px;z-index:600;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 20px;border-radius:40px;font-size:.82rem;font-weight:500;letter-spacing:.03em;transition:background .25s,transform .2s;display:flex;align-items:center;gap:8px}
+.demo-close:hover{background:rgba(0,0,0,.9);transform:scale(1.04)}
+
+/* ============================================================
+   DEMO 1 — LA COCINERA POBLANA
+   ============================================================ */
+#demo-restaurant{background:#FAF6EE;color:#1A3A2A}
+.r-var{--r-cream:#FAF6EE;--r-green:#1A3A2A;--r-gold:#C9A84C;--r-light:#F3EDE0}
+
+.r-nav{position:sticky;top:0;z-index:550;padding:16px 0;background:rgba(250,246,238,.7);backdrop-filter:blur(14px);border-bottom:1px solid rgba(26,58,42,.08);transition:background .3s}
+.r-nav.scrolled{background:rgba(250,246,238,.96)}
+.r-nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.r-nav-logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;color:var(--r-green)}
+.r-nav-links{display:flex;gap:28px}
+.r-nav-links a{font-family:'Lato',sans-serif;font-size:.85rem;color:rgba(26,58,42,.6);transition:color .25s;letter-spacing:.02em}
+.r-nav-links a:hover{color:var(--r-green)}
+@media(max-width:768px){.r-nav-links{display:none}}
+
+.r-hero{height:90vh;min-height:500px;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80') center/cover;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.r-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,58,42,.45),rgba(26,58,42,.7))}
+.r-hero-content{position:relative;z-index:2;color:#fff;padding:0 24px}
+.r-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;margin-bottom:12px;opacity:0;transform:translateY(30px);animation:agFadeUp .8s ease-out .2s forwards}
+.r-hero .sub{font-family:'Lato',sans-serif;font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.8);margin-bottom:36px;opacity:0;transform:translateY(20px);animation:agFadeUp .8s ease-out .4s forwards}
+.r-hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:agFadeUp .8s ease-out .55s forwards}
+.r-btn{padding:14px 36px;border-radius:50px;font-family:'Lato',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.03em;transition:transform .2s,box-shadow .2s}
+.r-btn-gold{background:var(--r-gold);color:#fff}
+.r-btn-gold:hover{transform:translateY(-4px);box-shadow:0 6px 24px rgba(201,168,76,.4)}
+.r-btn-outline{border:1.5px solid rgba(255,255,255,.5);color:#fff;background:transparent}
+.r-btn-outline:hover{border-color:#fff}
+
+.r-section{max-width:1100px;margin:0 auto;padding:80px 24px}
+.r-section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;color:var(--r-green);margin-bottom:40px;text-align:center}
+
+.r-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+.r-tab{padding:10px 28px;border-radius:40px;font-family:'Lato',sans-serif;font-size:.88rem;background:var(--r-light);color:var(--r-green);border:1px solid rgba(26,58,42,.1);transition:all .25s}
+.r-tab.active,.r-tab:hover{background:var(--r-green);color:#fff;border-color:var(--r-green)}
+.r-menu-panel{display:none}
+.r-menu-panel.active{display:block}
+.r-menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(26,58,42,.08)}
+.r-menu-item:last-child{border:none}
+.r-menu-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600}
+.r-menu-desc{font-family:'Lato',sans-serif;font-size:.82rem;color:rgba(26,58,42,.55);margin-top:2px}
+.r-menu-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--r-gold);white-space:nowrap;margin-left:20px}
+
+.r-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.r-gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer}
+.r-gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.r-gallery-item:hover img{transform:scale(1.08)}
+.r-gallery-item::after{content:'⊕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;background:rgba(26,58,42,.35);opacity:0;transition:opacity .3s}
+.r-gallery-item:hover::after{opacity:1}
+@media(max-width:768px){.r-gallery{grid-template-columns:repeat(2,1fr)}}
+
+.r-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.r-review-card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 2px 16px rgba(26,58,42,.06);transition:transform .2s,box-shadow .2s}
+.r-review-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(26,58,42,.12)}
+.r-stars{color:var(--r-gold);font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.r-review-text{font-family:'Lato',sans-serif;font-size:.92rem;line-height:1.7;color:rgba(26,58,42,.75);margin-bottom:16px;font-style:italic}
+.r-review-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1rem;color:var(--r-green)}
+.r-review-src{font-size:.75rem;color:rgba(26,58,42,.4)}
+@media(max-width:768px){.r-reviews{grid-template-columns:1fr}}
+
+.r-form{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.r-form .full{grid-column:1/-1}
+.r-form label{font-family:'Lato',sans-serif;font-size:.82rem;color:rgba(26,58,42,.55);margin-bottom:4px;display:block}
+.r-form input,.r-form select,.r-form textarea{width:100%;padding:14px 16px;border:1px solid rgba(26,58,42,.15);border-radius:10px;background:#fff;font-size:.92rem;color:var(--r-green);transition:border-color .25s}
+.r-form input:focus,.r-form select:focus,.r-form textarea:focus{outline:none;border-color:var(--r-gold)}
+.r-form textarea{resize:vertical;min-height:100px}
+.r-form-submit{grid-column:1/-1;padding:16px;background:var(--r-green);color:#fff;border:none;border-radius:50px;font-family:'Lato',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:background .25s,transform .2s}
+.r-form-submit:hover{background:#14301F;transform:translateY(-2px)}
+.r-form-success{grid-column:1/-1;text-align:center;padding:20px;background:rgba(26,58,42,.06);border-radius:12px;display:none;font-family:'Lato',sans-serif;color:var(--r-green);font-weight:600}
+.r-form-success.show{display:block;animation:agFadeUp .5s ease forwards}
+@media(max-width:480px){.r-form{grid-template-columns:1fr}}
+
+.r-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.r-map-placeholder{background:#E8E2D6;border-radius:16px;height:320px;display:flex;align-items:center;justify-content:center;color:rgba(26,58,42,.4);font-family:'Lato',sans-serif;font-size:.95rem}
+.r-contact-info h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:20px;color:var(--r-green)}
+.r-contact-info p{font-family:'Lato',sans-serif;font-size:.92rem;color:rgba(26,58,42,.65);line-height:1.8}
+@media(max-width:768px){.r-contact-grid{grid-template-columns:1fr}}
+
+.r-footer{background:var(--r-green);color:rgba(255,255,255,.6);text-align:center;padding:32px 24px;font-family:'Lato',sans-serif;font-size:.82rem}
+.r-footer span{color:var(--r-gold)}
+
+/* WhatsApp float */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:580;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:waPulse 2s infinite;transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.wa-float-tip{position:absolute;right:72px;top:50%;transform:translateY(-50%);background:#fff;color:#333;padding:8px 16px;border-radius:8px;font-family:'Lato',sans-serif;font-size:.8rem;font-weight:600;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .25s}
+.wa-float:hover .wa-float-tip{opacity:1}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.65)}}
+
+/* ============================================================
+   DEMO 2 — CAFÉ TALAVERA
+   ============================================================ */
+#demo-cafe{background:#FEFCF8;color:#2C3E50}
+.c-var{--c-bg:#FEFCF8;--c-terra:#C4622D;--c-blue:#2C3E50;--c-light:#F6F1EA}
+
+.c-nav{position:sticky;top:0;z-index:550;padding:16px 0;background:rgba(254,252,248,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(44,62,80,.06)}
+.c-nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.c-nav-logo{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:1.25rem;color:var(--c-blue)}
+.c-nav-logo .dot{color:var(--c-terra)}
+.c-nav-links{display:flex;gap:28px}
+.c-nav-links a{font-family:'Merriweather',serif;font-size:.82rem;color:rgba(44,62,80,.5);transition:color .25s}
+.c-nav-links a:hover{color:var(--c-blue)}
+@media(max-width:768px){.c-nav-links{display:none}}
+
+.c-hero{height:90vh;min-height:500px;background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80') center/cover;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.c-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(196,98,45,.08),rgba(44,62,80,.55))}
+.c-hero-content{position:relative;z-index:2;color:#fff;padding:0 24px}
+.c-hero h1{font-family:'Josefin Sans',sans-serif;font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:700;margin-bottom:12px;opacity:0;transform:translateY(30px);animation:agFadeUp .8s ease-out .2s forwards}
+.c-hero .sub{font-family:'Merriweather',serif;font-size:.95rem;font-weight:300;color:rgba(255,255,255,.8);margin-bottom:36px;opacity:0;transform:translateY(20px);animation:agFadeUp .8s ease-out .4s forwards}
+.c-hero .c-btn{opacity:0;transform:translateY(20px);animation:agFadeUp .8s ease-out .55s forwards}
+.c-btn{display:inline-block;padding:14px 36px;border-radius:50px;font-family:'Josefin Sans',sans-serif;font-size:.9rem;font-weight:600;transition:transform .2s,box-shadow .2s}
+.c-btn-terra{background:var(--c-terra);color:#fff}
+.c-btn-terra:hover{transform:translateY(-4px);box-shadow:0 6px 24px rgba(196,98,45,.4)}
+
+.c-section{max-width:1100px;margin:0 auto;padding:80px 24px}
+.c-section-title{font-family:'Josefin Sans',sans-serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;color:var(--c-blue);margin-bottom:40px;text-align:center}
+
+.c-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.c-menu-col h3{font-family:'Josefin Sans',sans-serif;font-size:1.15rem;font-weight:600;color:var(--c-terra);margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid rgba(196,98,45,.2)}
+.c-menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(44,62,80,.06)}
+.c-menu-item:last-child{border:none}
+.c-menu-name{font-family:'Merriweather',serif;font-size:.95rem;font-weight:400}
+.c-menu-note{font-size:.78rem;color:rgba(44,62,80,.45);font-style:italic}
+.c-menu-price{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:.95rem;color:var(--c-terra);white-space:nowrap;margin-left:16px}
+@media(max-width:768px){.c-menu-grid{grid-template-columns:1fr;gap:32px}}
+
+.c-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c-gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:1;position:relative;cursor:pointer}
+.c-gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.c-gallery-item:hover img{transform:scale(1.08)}
+.c-gallery-item::after{content:'⊕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;background:rgba(196,98,45,.3);opacity:0;transition:opacity .3s}
+.c-gallery-item:hover::after{opacity:1}
+@media(max-width:768px){.c-gallery{grid-template-columns:repeat(2,1fr)}}
+
+.c-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.c-about-text h3{font-family:'Josefin Sans',sans-serif;font-size:1.6rem;font-weight:700;color:var(--c-blue);margin-bottom:20px}
+.c-about-text p{font-family:'Merriweather',serif;font-size:.92rem;line-height:1.85;color:rgba(44,62,80,.7);margin-bottom:16px}
+.c-about-img{border-radius:16px;overflow:hidden}
+.c-about-img img{width:100%;height:100%;object-fit:cover}
+@media(max-width:768px){.c-about-grid{grid-template-columns:1fr}}
+
+.c-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.c-review-card{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 2px 16px rgba(44,62,80,.06);transition:transform .2s,box-shadow .2s}
+.c-review-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(44,62,80,.12)}
+.c-stars{color:var(--c-terra);font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.c-review-text{font-family:'Merriweather',serif;font-size:.88rem;line-height:1.7;color:rgba(44,62,80,.65);margin-bottom:16px;font-style:italic}
+.c-review-name{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:.95rem;color:var(--c-blue)}
+.c-review-src{font-size:.75rem;color:rgba(44,62,80,.35)}
+@media(max-width:768px){.c-reviews{grid-template-columns:1fr}}
+
+.c-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.c-map-placeholder{background:#EDE8DF;border-radius:16px;height:300px;display:flex;align-items:center;justify-content:center;color:rgba(44,62,80,.4);font-family:'Josefin Sans',sans-serif;font-size:.9rem}
+.c-contact-info h4{font-family:'Josefin Sans',sans-serif;font-size:1.2rem;margin-bottom:20px;color:var(--c-blue)}
+.c-contact-info p{font-family:'Merriweather',serif;font-size:.88rem;color:rgba(44,62,80,.6);line-height:1.8}
+@media(max-width:768px){.c-contact-grid{grid-template-columns:1fr}}
+
+.c-footer{background:var(--c-blue);color:rgba(255,255,255,.5);text-align:center;padding:32px 24px;font-family:'Merriweather',serif;font-size:.8rem}
+.c-footer span{color:var(--c-terra)}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SITIO PRINCIPAL — ANCLA DEVELOPMENT
+     ============================================================ -->
+
+<!-- NAVBAR -->
+<nav class="ag-nav" id="agNav">
+  <div class="ag-container">
+    <a href="#" class="ag-nav-logo"><svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="braceGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient><linearGradient id="slashGrad" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#ec4899"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs><path d="M38 10 Q20 10 18 30 L14 55 Q12 62 6 65 Q12 68 14 75 L18 95 Q20 112 38 112" fill="none" stroke="url(#braceGrad)" stroke-width="7" stroke-linecap="round"/><path d="M62 10 Q80 10 82 30 L86 55 Q88 62 94 65 Q88 68 86 75 L82 95 Q80 112 62 112" fill="none" stroke="url(#braceGrad)" stroke-width="7" stroke-linecap="round"/><line x1="62" y1="25" x2="38" y2="100" stroke="url(#slashGrad)" stroke-width="8" stroke-linecap="round"/></svg>Ancla <span>Development</span></a>
+    <div class="ag-nav-links" id="agNavLinks">
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#porquenosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="ag-nav-toggle" id="agNavToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="ag-hero" id="inicio">
+  <div class="ag-hero-content">
+    <svg class="ag-hero-logo" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="braceGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient><linearGradient id="slashGrad2" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#ec4899"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs><path d="M38 10 Q20 10 18 30 L14 55 Q12 62 6 65 Q12 68 14 75 L18 95 Q20 112 38 112" fill="none" stroke="url(#braceGrad2)" stroke-width="7" stroke-linecap="round"/><path d="M62 10 Q80 10 82 30 L86 55 Q88 62 94 65 Q88 68 86 75 L82 95 Q80 112 62 112" fill="none" stroke="url(#braceGrad2)" stroke-width="7" stroke-linecap="round"/><line x1="62" y1="25" x2="38" y2="100" stroke="url(#slashGrad2)" stroke-width="8" stroke-linecap="round"/></svg>
+    <h1>Ancla <span>Development</span></h1>
+    <p class="ag-hero-tagline">Hacemos visible tu restaurante</p>
+    <a href="#portafolio" class="ag-btn ag-btn-accent">Ver nuestros proyectos</a>
+  </div>
+</section>
+
+<!-- 1c. DOLOR / PROBLEMA -->
+<section class="ag-pain" id="problema">
+  <div class="ag-container">
+    <h2 class="ag-section-title reveal">Tu negocio existe. En internet, todavía no.</h2>
+    <p class="ag-section-sub reveal">Si alguien busca tu restaurante en Google ahora mismo, ¿qué encuentra?</p>
+    <div class="ag-pain-grid">
+      <div class="ag-pain-card reveal stagger-1">
+        <svg class="ag-pain-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L1 21h22L12 2z" stroke="#D94F4F" stroke-width="1.5"/><line x1="12" y1="9" x2="12" y2="14" stroke="#D94F4F" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="17" r=".75" fill="#D94F4F"/></svg>
+        <h3>Sin sitio web</h3>
+        <p>Tus clientes potenciales buscan en Google, no te encuentran y se van con tu competencia. Ese cliente ya no vuelve.</p>
+      </div>
+      <div class="ag-pain-card reveal stagger-2">
+        <svg class="ag-pain-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L1 21h22L12 2z" stroke="#D94F4F" stroke-width="1.5"/><line x1="12" y1="9" x2="12" y2="14" stroke="#D94F4F" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="17" r=".75" fill="#D94F4F"/></svg>
+        <h3>Se ve mal en celular</h3>
+        <p>El 80% de las búsquedas son desde móvil. Un sitio roto en celular espanta antes de que lean tu menú.</p>
+      </div>
+      <div class="ag-pain-card reveal stagger-3">
+        <svg class="ag-pain-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L1 21h22L12 2z" stroke="#D94F4F" stroke-width="1.5"/><line x1="12" y1="9" x2="12" y2="14" stroke="#D94F4F" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="17" r=".75" fill="#D94F4F"/></svg>
+        <h3>Lento o desactualizado</h3>
+        <p>Un sitio que tarda más de 3 segundos pierde el 53% de visitantes. Tu menú del 2021 no ayuda.</p>
+      </div>
+    </div>
+    <p class="ag-pain-cta reveal">¿Cuántos clientes estás perdiendo hoy? <a href="#servicios">→ Ver la solución</a></p>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="ag-section" id="servicios">
+  <div class="ag-container">
+    <div class="ag-pricing-card reveal">
+      <h2>Tu sitio web por $8,000 MXN</h2>
+      <p class="subtitle">Pago único. Sin mensualidades. Sin sorpresas.</p>
+      <p>Incluye un año completo de servicio y monitoreo sin costo adicional. A partir del segundo año, mantenimiento semestral por $800 MXN por revisión.</p>
+      <a href="#contacto" class="ag-btn">Quiero mi sitio web →</a>
+    </div>
+    <div class="ag-features reveal">
+      <div class="ag-feature">
+        <svg class="ag-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><circle cx="7.5" cy="6" r=".75" fill="currentColor"/><circle cx="10.5" cy="6" r=".75" fill="currentColor"/></svg>
+        <h4>Sitio web completo y personalizado</h4>
+      </div>
+      <div class="ag-feature">
+        <svg class="ag-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
+        <h4>Dominio y hospedaje el primer año</h4>
+      </div>
+      <div class="ag-feature">
+        <svg class="ag-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        <h4>Un año de monitoreo y soporte incluido</h4>
+      </div>
+      <div class="ag-feature">
+        <svg class="ag-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+        <h4>Optimización básica para aparecer en Google</h4>
+      </div>
+    </div>
+    <div class="ag-maint reveal">
+      <div class="ag-maint-left">
+        <h3>Plan de mantenimiento a partir del año 2</h3>
+        <div class="ag-maint-freq">
+          <div><span>Frecuencia</span><span>Cada 6 meses</span></div>
+          <div><span>Costo</span><span>$800 MXN / revisión</span></div>
+        </div>
+      </div>
+      <div class="ag-maint-right">
+        <ul class="ag-maint-checks">
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Chequeo general del funcionamiento del sitio</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Actualizaciones de textos, precios e imágenes</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Ajustes en avisos, políticas y secciones menores</li>
+          <li><svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg> Implementaciones necesarias de bajo alcance</li>
+        </ul>
+        <p class="ag-maint-note">Cambios mayores o rediseños se cotizan por separado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="ag-section" id="portafolio" style="padding-top:40px">
+  <div class="ag-container">
+    <h2 class="ag-section-title reveal">Proyectos demo</h2>
+    <p class="ag-section-sub reveal">Proyectos conceptuales que muestran nuestro estilo y capacidades</p>
+    <div class="ag-portfolio-grid reveal">
+      <div class="ag-portfolio-card" onclick="openDemo('demo-restaurant')">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurante La Cocinera Poblana — demo de sitio web para restaurante en Puebla" loading="lazy">
+        <div class="ag-portfolio-card-overlay">
+          <h3>La Cocinera Poblana</h3>
+          <p class="tag">Restaurante · Centro Histórico</p>
+          <span class="ag-btn ag-btn-accent">Ver sitio demo →</span>
+        </div>
+      </div>
+      <div class="ag-portfolio-card" onclick="openDemo('demo-cafe')">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Cafetería Café Talavera — demo de sitio web para cafetería artesanal en Puebla" loading="lazy">
+        <div class="ag-portfolio-card-overlay">
+          <h3>Café Talavera</h3>
+          <p class="tag">Cafetería · Barrio de Analco</p>
+          <span class="ag-btn ag-btn-accent">Ver sitio demo →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. PROCESO DE TRABAJO -->
+<section class="ag-process" id="proceso">
+  <div class="ag-container">
+    <h2 class="ag-section-title reveal">Tu sitio listo en 4 pasos simples</h2>
+    <p class="ag-section-sub reveal">Sin tecnicismos, sin dolores de cabeza. Tú te enfocas en tu negocio, nosotros en tu web.</p>
+    <div class="ag-process-steps">
+      <div class="ag-step reveal-left stagger-1">
+        <div class="ag-step-number">1</div>
+        <div>
+          <div class="ag-step-emoji">🗣️</div>
+          <h3>Platicamos</h3>
+          <p>Una llamada de 20 minutos para entender tu negocio, tu estilo y lo que necesitas.</p>
+        </div>
+      </div>
+      <div class="ag-step reveal-left stagger-2">
+        <div class="ag-step-number">2</div>
+        <div>
+          <div class="ag-step-emoji">🎨</div>
+          <h3>Diseñamos</h3>
+          <p>Te mostramos una propuesta visual en 48 horas. La ajustamos hasta que quede perfecta.</p>
+        </div>
+      </div>
+      <div class="ag-step reveal-left stagger-3">
+        <div class="ag-step-number">3</div>
+        <div>
+          <div class="ag-step-emoji">🚀</div>
+          <h3>Lanzamos</h3>
+          <p>Tu sitio va en línea en máximo 15 días hábiles. Con dominio, hosting y todo configurado.</p>
+        </div>
+      </div>
+      <div class="ag-step reveal-left stagger-4">
+        <div class="ag-step-number">4</div>
+        <div>
+          <div class="ag-step-emoji">🛡️</div>
+          <h3>Te cuidamos</h3>
+          <p>Monitoreamos tu sitio durante un año completo. Tú no tienes que preocuparte por nada.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ag-process-cta reveal">
+      <a href="#contacto" class="ag-btn ag-btn-accent">Empezar ahora →</a>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="ag-section" id="porquenosotros">
+  <div class="ag-container">
+    <h2 class="ag-section-title reveal" style="text-align:center">Por qué elegirnos</h2>
+    <div class="ag-why-grid reveal">
+      <div class="ag-why-item">
+        <div class="number">01</div>
+        <h4>Conocemos Puebla y su mercado gastronómico</h4>
+      </div>
+      <div class="ag-why-item">
+        <div class="number">02</div>
+        <h4>Entrega en 7 a 15 días hábiles</h4>
+      </div>
+      <div class="ag-why-item">
+        <div class="number">03</div>
+        <h4>Un año de monitoreo incluido desde el primer día</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5b. FAQ -->
+<section class="ag-faq" id="faq">
+  <div class="ag-container">
+    <h2 class="ag-section-title reveal" style="text-align:center">Resolvemos tus dudas antes de que las tengas</h2>
+    <div style="margin-bottom:48px"></div>
+    <div class="ag-faq-list reveal">
+      <div class="ag-faq-item">
+        <button class="ag-faq-q" onclick="toggleFaq(this)">
+          <span>¿Necesito saber de tecnología para tener mi sitio?</span>
+          <span class="ag-faq-icon">+</span>
+        </button>
+        <div class="ag-faq-a"><div class="ag-faq-a-inner">Para nada. Nosotros nos encargamos de absolutamente todo: diseño, programación, dominio, hosting y configuración. Tú solo nos dices cómo es tu negocio y nosotros lo llevamos a internet.</div></div>
+      </div>
+      <div class="ag-faq-item">
+        <button class="ag-faq-q" onclick="toggleFaq(this)">
+          <span>¿Qué pasa si quiero hacer cambios después de que lancemos?</span>
+          <span class="ag-faq-icon">+</span>
+        </button>
+        <div class="ag-faq-a"><div class="ag-faq-a-inner">Durante el primer año de monitoreo incluido, puedes contactarnos para cualquier duda. Los cambios menores programados se cubren en las revisiones semestrales del año 2 en adelante ($800 MXN c/u). Cambios mayores o rediseños se cotizan por separado.</div></div>
+      </div>
+      <div class="ag-faq-item">
+        <button class="ag-faq-q" onclick="toggleFaq(this)">
+          <span>¿Cuánto tiempo tarda en estar listo mi sitio?</span>
+          <span class="ag-faq-icon">+</span>
+        </button>
+        <div class="ag-faq-a"><div class="ag-faq-a-inner">Entre 7 y 15 días hábiles desde que nos das el material (fotos, textos, menú). Si necesitas el sitio más rápido, cuéntanos y buscamos la forma.</div></div>
+      </div>
+      <div class="ag-faq-item">
+        <button class="ag-faq-q" onclick="toggleFaq(this)">
+          <span>¿Los $8,000 MXN son todo lo que pago?</span>
+          <span class="ag-faq-icon">+</span>
+        </button>
+        <div class="ag-faq-a"><div class="ag-faq-a-inner">Sí. Ese pago único incluye diseño, desarrollo, dominio, hosting y un año de monitoreo. Sin mensualidades ocultas ni sorpresas. A partir del año 2 solo pagas $800 MXN por revisión semestral si deseas el servicio de mantenimiento.</div></div>
+      </div>
+      <div class="ag-faq-item">
+        <button class="ag-faq-q" onclick="toggleFaq(this)">
+          <span>¿Puedo ver ejemplos de sitios que han hecho?</span>
+          <span class="ag-faq-icon">+</span>
+        </button>
+        <div class="ag-faq-a"><div class="ag-faq-a-inner">Claro, en la sección de portafolio más arriba puedes ver demos interactivos completos. También podemos mostrarte casos reales durante nuestra llamada.</div></div>
+      </div>
+      <div class="ag-faq-item">
+        <button class="ag-faq-q" onclick="toggleFaq(this)">
+          <span>¿Qué necesito tener listo para empezar?</span>
+          <span class="ag-faq-icon">+</span>
+        </button>
+        <div class="ag-faq-a"><div class="ag-faq-a-inner">Solo fotos de tu negocio, tu logo (o nos dices y lo resolvemos), información de tu menú o servicios y tus datos de contacto. Nosotros te guiamos en cada paso.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5c. BANDA DE GARANTÍA -->
+<section class="ag-guarantee">
+  <div class="ag-guarantee-inner reveal">
+    <div class="ag-guarantee-shield">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5">
+        <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+        <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h2>Si en 30 días no estás satisfecho con el resultado, lo corregimos hasta que quedes feliz. Sin costo adicional.</h2>
+      <p class="sub">Nuestra reputación vale más que cualquier proyecto. Siempre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="ag-contact" id="contacto">
+  <div class="ag-container reveal">
+    <h2 class="ag-section-title">¿Listo para que tu restaurante tenga presencia digital?</h2>
+    <p>Platiquemos sobre tu proyecto. Sin compromiso.</p>
+    <a href="https://wa.me/5212221939991" target="_blank" class="ag-btn ag-btn-accent">Escribirnos por WhatsApp</a>
+    <p class="ag-contact-email">O escríbenos a <a href="mailto:ancladevelopment@gmail.com">ancladevelopment@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ag-footer">
+  <div class="ag-container">
+    <div class="ag-footer-brand">Ancla Development</div>
+    <p>Puebla, México · 2025</p>
+    <div class="ag-footer-links">
+      <a href="https://instagram.com/ancladevelopment" target="_blank">Instagram</a>
+      <a href="https://wa.me/5212221939991" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     DEMO 1 — LA COCINERA POBLANA
+     ============================================================ -->
+<div class="demo-overlay r-var" id="demo-restaurant">
+  <button class="demo-close" onclick="closeDemo('demo-restaurant')">✕ Volver al portafolio</button>
+  <nav class="r-nav">
+    <div class="r-nav-inner">
+      <span class="r-nav-logo">La Cocinera Poblana</span>
+      <div class="r-nav-links">
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-inicio')">Inicio</a>
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-menu')">Menú</a>
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-galeria')">Galería</a>
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-reservaciones')">Reservaciones</a>
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-contacto')">Contacto</a>
+      </div>
+    </div>
+  </nav>
+  <section class="r-hero" id="r-inicio">
+    <div class="r-hero-overlay"></div>
+    <div class="r-hero-content">
+      <h1>Sabores que cuentan la historia de Puebla</h1>
+      <p class="sub">Cocina tradicional poblana desde 1987 · Centro Histórico</p>
+      <div class="r-hero-btns">
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-menu')" class="r-btn r-btn-gold">Ver menú</a>
+        <a href="#" onclick="demoScroll(event,'demo-restaurant','r-reservaciones')" class="r-btn r-btn-outline">Hacer reservación</a>
+      </div>
+    </div>
+  </section>
+  <section class="r-section" id="r-menu">
+    <h2 class="r-section-title">Nuestro menú</h2>
+    <div class="r-tabs">
+      <button class="r-tab active" onclick="switchTab(this,'r-entradas')">Entradas</button>
+      <button class="r-tab" onclick="switchTab(this,'r-fuertes')">Platos fuertes</button>
+      <button class="r-tab" onclick="switchTab(this,'r-postres')">Postres</button>
+    </div>
+    <div class="r-menu-panel active" id="r-entradas">
+      <div class="r-menu-item"><div><div class="r-menu-name">Sopa de lima</div><div class="r-menu-desc">Caldo aromático con pollo deshebrado y totopos</div></div><div class="r-menu-price">$95</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Elote preparado estilo Puebla</div><div class="r-menu-desc">Con crema, queso y chile piquín</div></div><div class="r-menu-price">$75</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Tostadas de tinga</div><div class="r-menu-desc">Con pollo, aguacate y crema</div></div><div class="r-menu-price">$110</div></div>
+    </div>
+    <div class="r-menu-panel" id="r-fuertes">
+      <div class="r-menu-item"><div><div class="r-menu-name">Mole poblano</div><div class="r-menu-desc">Guajolote en mole negro con arroz y frijoles</div></div><div class="r-menu-price">$245</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Chiles en nogada</div><div class="r-menu-desc">De temporada, con granada y perejil</div></div><div class="r-menu-price">$285</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Enchiladas en mole</div><div class="r-menu-desc">Con pollo, crema y queso fresco</div></div><div class="r-menu-price">$175</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Mixiote de borrego</div><div class="r-menu-desc">Cocido en pencas con chiles y especias</div></div><div class="r-menu-price">$265</div></div>
+    </div>
+    <div class="r-menu-panel" id="r-postres">
+      <div class="r-menu-item"><div><div class="r-menu-name">Buñuelos con miel de piloncillo</div></div><div class="r-menu-price">$75</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Arroz con leche</div><div class="r-menu-desc">Con canela y cajeta</div></div><div class="r-menu-price">$65</div></div>
+      <div class="r-menu-item"><div><div class="r-menu-name">Camotes poblanos</div><div class="r-menu-desc">Surtido de sabores tradicionales</div></div><div class="r-menu-price">$80</div></div>
+    </div>
+  </section>
+  <section class="r-section" id="r-galeria">
+    <h2 class="r-section-title">Nuestra cocina en imágenes</h2>
+    <div class="r-gallery">
+      <div class="r-gallery-item"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Platillo de comida poblana tradicional" loading="lazy"></div>
+      <div class="r-gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Platillo gourmet mexicano" loading="lazy"></div>
+      <div class="r-gallery-item"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Comida casera mexicana" loading="lazy"></div>
+      <div class="r-gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Interior restaurante en Centro Histórico de Puebla" loading="lazy"></div>
+      <div class="r-gallery-item"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="Ensalada fresca estilo mexicano" loading="lazy"></div>
+      <div class="r-gallery-item"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Postre artesanal mexicano" loading="lazy"></div>
+    </div>
+  </section>
+  <section class="r-section">
+    <h2 class="r-section-title">Lo que dicen nuestros comensales</h2>
+    <div class="r-reviews">
+      <div class="r-review-card"><div class="r-stars">★★★★★</div><p class="r-review-text">"El mejor mole que he probado en mi vida. El ambiente es precioso."</p><p class="r-review-name">Mariana G.</p><p class="r-review-src">Google</p></div>
+      <div class="r-review-card"><div class="r-stars">★★★★★</div><p class="r-review-text">"Los chiles en nogada son increíbles, volveremos en temporada sin duda."</p><p class="r-review-name">Roberto F.</p><p class="r-review-src">Google</p></div>
+      <div class="r-review-card"><div class="r-stars">★★★★★</div><p class="r-review-text">"Atención excepcional y sabores auténticos. Ya es nuestro restaurante favorito."</p><p class="r-review-name">Sofía L.</p><p class="r-review-src">Google</p></div>
+    </div>
+  </section>
+  <section class="r-section" id="r-reservaciones">
+    <h2 class="r-section-title">Haz tu reservación</h2>
+    <form class="r-form" id="rForm" onsubmit="handleReservation(event)">
+      <div><label>Nombre completo</label><input type="text" required placeholder="Tu nombre"></div>
+      <div><label>Teléfono</label><input type="tel" required placeholder="(222) 000-0000"></div>
+      <div><label>Fecha</label><input type="date" required></div>
+      <div><label>Hora</label><select required><option value="">Seleccionar</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></div>
+      <div><label>Número de personas</label><select required><option value="">Seleccionar</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10+</option></select></div>
+      <div><label>Ocasión especial</label><select><option>Sin ocasión</option><option>Cumpleaños</option><option>Aniversario</option><option>Reunión de negocios</option><option>Otro</option></select></div>
+      <div class="full"><label>Mensaje adicional</label><textarea placeholder="¿Alguna petición especial?"></textarea></div>
+      <button type="submit" class="r-form-submit">Confirmar reservación</button>
+      <div class="r-form-success" id="rFormSuccess">🎉 ¡Reservación recibida! Te contactaremos pronto.</div>
+    </form>
+  </section>
+  <section class="r-section" id="r-contacto">
+    <h2 class="r-section-title">Encuéntranos</h2>
+    <div class="r-contact-grid">
+      <div class="r-map-placeholder">📍 Mapa — Centro Histórico, Puebla</div>
+      <div class="r-contact-info">
+        <h4>Nos encontramos en el corazón del Centro Histórico de Puebla</h4>
+        <p>Calle 5 de Mayo #42, Centro Histórico, Puebla, Pue.<br><br><strong>Horario:</strong> Lunes a domingo 13:00 – 22:00 hrs<br><strong>Teléfono:</strong> (222) 123-4567<br><strong>Instagram:</strong> @lacocinapoblana</p>
+      </div>
+    </div>
+  </section>
+  <footer class="r-footer">La Cocinera Poblana · <span>Centro Histórico, Puebla</span> · 2025</footer>
+  <a href="https://wa.me/522221234567?text=Hola, quiero hacer una reservación" target="_blank" class="wa-float" id="waRestaurant" style="display:none">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-float-tip">¡Escríbenos!</span>
+  </a>
+</div>
+
+
+<!-- ============================================================
+     DEMO 2 — CAFÉ TALAVERA
+     ============================================================ -->
+<div class="demo-overlay c-var" id="demo-cafe">
+  <button class="demo-close" onclick="closeDemo('demo-cafe')">✕ Volver al portafolio</button>
+  <nav class="c-nav">
+    <div class="c-nav-inner">
+      <span class="c-nav-logo">Café Talavera<span class="dot"> ●</span></span>
+      <div class="c-nav-links">
+        <a href="#" onclick="demoScroll(event,'demo-cafe','c-inicio')">Inicio</a>
+        <a href="#" onclick="demoScroll(event,'demo-cafe','c-bebidas')">Bebidas</a>
+        <a href="#" onclick="demoScroll(event,'demo-cafe','c-galeria')">Galería</a>
+        <a href="#" onclick="demoScroll(event,'demo-cafe','c-nosotros')">Nosotros</a>
+        <a href="#" onclick="demoScroll(event,'demo-cafe','c-contacto')">Contacto</a>
+      </div>
+    </div>
+  </nav>
+  <section class="c-hero" id="c-inicio">
+    <div class="c-hero-overlay"></div>
+    <div class="c-hero-content">
+      <h1>El café de especialidad que Puebla merecía</h1>
+      <p class="sub">Granos de origen · Métodos artesanales · Barrio de Analco</p>
+      <a href="#" onclick="demoScroll(event,'demo-cafe','c-bebidas')" class="c-btn c-btn-terra">Ver nuestras bebidas</a>
+    </div>
+  </section>
+  <section class="c-section" id="c-bebidas">
+    <h2 class="c-section-title">Nuestras bebidas</h2>
+    <div class="c-menu-grid">
+      <div class="c-menu-col">
+        <h3>Café caliente</h3>
+        <div class="c-menu-item"><div class="c-menu-name">Espresso doble</div><div class="c-menu-price">$55</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Americano</div><div class="c-menu-price">$60</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Cappuccino</div><div class="c-menu-price">$75</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Latte de vainilla</div><div class="c-menu-price">$80</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Flat white</div><div class="c-menu-price">$75</div></div>
+        <div class="c-menu-item"><div><div class="c-menu-name">Pour over</div><div class="c-menu-note">Preguntar origen del día</div></div><div class="c-menu-price">$90</div></div>
+      </div>
+      <div class="c-menu-col">
+        <h3>Café frío y otros</h3>
+        <div class="c-menu-item"><div class="c-menu-name">Cold brew 24h</div><div class="c-menu-price">$85</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Latte helado</div><div class="c-menu-price">$80</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Matcha latte</div><div class="c-menu-price">$85</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Chocolate caliente artesanal</div><div class="c-menu-price">$75</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Agua de temporada</div><div class="c-menu-price">$45</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Kombucha local</div><div class="c-menu-price">$65</div></div>
+        <h3 style="margin-top:32px">Para comer</h3>
+        <div class="c-menu-item"><div class="c-menu-name">Croissant de mantequilla</div><div class="c-menu-price">$65</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Tostada con aguacate</div><div class="c-menu-price">$90</div></div>
+        <div class="c-menu-item"><div class="c-menu-name">Cheesecake del día</div><div class="c-menu-price">$75</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="c-section" id="c-galeria">
+    <h2 class="c-section-title">Nuestro espacio</h2>
+    <div class="c-gallery">
+      <div class="c-gallery-item"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&q=80" alt="Interior de cafetería artesanal en Puebla" loading="lazy"></div>
+      <div class="c-gallery-item"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Granos de café de especialidad" loading="lazy"></div>
+      <div class="c-gallery-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Taza de café latte art" loading="lazy"></div>
+      <div class="c-gallery-item"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt="Espacio de trabajo en cafetería" loading="lazy"></div>
+      <div class="c-gallery-item"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=600&q=80" alt="Ambiente cálido de café artesanal" loading="lazy"></div>
+      <div class="c-gallery-item"><img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=600&q=80" alt="Barista preparando café de especialidad" loading="lazy"></div>
+    </div>
+  </section>
+  <section class="c-section" id="c-nosotros">
+    <h2 class="c-section-title">Nuestra historia</h2>
+    <div class="c-about-grid">
+      <div class="c-about-text">
+        <h3>Nació de un amor por el café de verdad</h3>
+        <p>Café Talavera comenzó como un sueño compartido entre Daniela y Marcos, una pareja poblana que dejó todo para estudiar barismo y tueste artesanal en la Ciudad de México. Después de tres años de perfeccionar su oficio, regresaron a su ciudad natal con una idea clara: crear un espacio donde cada taza contara la historia de su origen.</p>
+        <p>En 2021, encontraron una casona abandonada en el Barrio de Analco y la restauraron conservando sus muros de cantera y sus pisos originales. Las paredes se cubrieron con azulejos de talavera de Uriarte, convirtiendo cada rincón en un homenaje a la tradición artesanal poblana. Hoy, Café Talavera es mucho más que una cafetería: es un punto de encuentro para los que buscan café de verdad en un lugar con alma.</p>
+      </div>
+      <div class="c-about-img">
+        <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=600&q=80" alt="Interior de Café Talavera con azulejos artesanales" loading="lazy">
+      </div>
+    </div>
+  </section>
+  <section class="c-section">
+    <h2 class="c-section-title">Lo que dicen de nosotros</h2>
+    <div class="c-reviews">
+      <div class="c-review-card"><div class="c-stars">★★★★★</div><p class="c-review-text">"El mejor cold brew de Puebla, sin exagerar. El ambiente es perfecto para trabajar."</p><p class="c-review-name">Diego M.</p><p class="c-review-src">Google</p></div>
+      <div class="c-review-card"><div class="c-stars">★★★★★</div><p class="c-review-text">"La talavera decorando las paredes es una preciosura. El matcha latte está delicioso."</p><p class="c-review-name">Ana P.</p><p class="c-review-src">Google</p></div>
+      <div class="c-review-card"><div class="c-stars">★★★★★</div><p class="c-review-text">"Finalmente un lugar donde el café sabe a café de verdad. Ya es mi oficina favorita."</p><p class="c-review-name">Luis R.</p><p class="c-review-src">Google</p></div>
+    </div>
+  </section>
+  <section class="c-section" id="c-contacto">
+    <h2 class="c-section-title">Visítanos</h2>
+    <div class="c-contact-grid">
+      <div class="c-map-placeholder">📍 Mapa — Barrio de Analco, Puebla</div>
+      <div class="c-contact-info">
+        <h4>Horarios y ubicación</h4>
+        <p>Calle Privada 14 Oriente #8, Barrio de Analco, Puebla<br><br><strong>Lunes a viernes:</strong> 7:00 – 21:00<br><strong>Sábado y domingo:</strong> 8:00 – 22:00<br><br><strong>Instagram:</strong> @cafetalavera</p>
+      </div>
+    </div>
+  </section>
+  <footer class="c-footer">Café Talavera · <span>Barrio de Analco, Puebla</span> · 2025</footer>
+  <a href="https://wa.me/522221234567?text=Hola, quiero saber más sobre Café Talavera" target="_blank" class="wa-float" id="waCafe" style="display:none">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="wa-float-tip">¿Quieres saber más?</span>
+  </a>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* Navbar scroll */
+const agNav=document.getElementById('agNav');
+window.addEventListener('scroll',()=>{agNav.classList.toggle('scrolled',window.scrollY>60)});
+
+/* Mobile menu */
+const agNavToggle=document.getElementById('agNavToggle');
+const agNavLinks=document.getElementById('agNavLinks');
+agNavToggle.addEventListener('click',()=>agNavLinks.classList.toggle('open'));
+agNavLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>agNavLinks.classList.remove('open')));
+
+/* Demo open/close */
+function openDemo(id){
+  const o=document.getElementById(id);
+  o.classList.add('active');
+  document.body.classList.add('no-scroll');
+  o.scrollTop=0;
+  if(id==='demo-restaurant')document.getElementById('waRestaurant').style.display='flex';
+  if(id==='demo-cafe')document.getElementById('waCafe').style.display='flex';
+}
+function closeDemo(id){
+  document.getElementById(id).classList.remove('active');
+  document.body.classList.remove('no-scroll');
+  document.getElementById('waRestaurant').style.display='none';
+  document.getElementById('waCafe').style.display='none';
+}
+
+/* Demo smooth scroll */
+function demoScroll(e,demoId,targetId){
+  e.preventDefault();
+  const c=document.getElementById(demoId);
+  const t=document.getElementById(targetId);
+  if(t&&c)c.scrollTo({top:t.offsetTop-60,behavior:'smooth'});
+}
+
+/* Restaurant tabs */
+function switchTab(btn,panelId){
+  document.querySelectorAll('.r-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.r-menu-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+/* Reservation form */
+function handleReservation(e){
+  e.preventDefault();
+  document.getElementById('rFormSuccess').classList.add('show');
+  e.target.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);
+  e.target.querySelector('.r-form-submit').style.display='none';
+}
+
+/* FAQ Accordion */
+function toggleFaq(btn){
+  const item=btn.closest('.ag-faq-item');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.ag-faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* Scroll Reveal */
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      ro.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
