@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+  MathSolver Pro - Calculadora matemática avanzada
+  Módulos: Funciones y Matrices con desarrollo paso a paso.
+  Tecnologías: HTML5, CSS3 y JavaScript puro (sin frameworks).
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MathSolver Pro - Resuelve funciones y matrices paso a paso." />
+  <title>MathSolver Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+
+  <!-- ====================== BARRA SUPERIOR ====================== -->
+  <header class="topbar">
+    <!-- Botón hamburguesa para móvil -->
+    <button id="menuToggle" class="icon-btn" aria-label="Abrir menú">&#9776;</button>
+    <h1 class="brand">📐 MathSolver <span>Pro</span></h1>
+    <div class="topbar-actions">
+      <!-- Botón para cambiar de tema -->
+      <button id="themeToggle" class="icon-btn" title="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ====================== MENÚ LATERAL ====================== -->
+    <aside id="sidebar" class="sidebar">
+      <nav>
+        <ul>
+          <li><button class="nav-link active" data-view="inicio">🏠 Inicio</button></li>
+          <li><button class="nav-link" data-view="funciones">📈 Funciones</button></li>
+          <li><button class="nav-link" data-view="matrices">🔢 Matrices</button></li>
+          <li><button class="nav-link" data-view="historial">🕘 Historial</button></li>
+          <li><button class="nav-link" data-view="acerca">ℹ️ Acerca de</button></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <small>v1.0 · Sin librerías externas</small>
+      </footer>
+    </aside>
+
+    <!-- Capa oscura para cerrar el menú en móvil -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- ====================== CONTENIDO PRINCIPAL ====================== -->
+    <main class="content">
+
+      <!-- ---------- VISTA: INICIO ---------- -->
+      <section id="view-inicio" class="view active">
+        <div class="hero">
+          <h2>Bienvenido a MathSolver Pro</h2>
+          <p>Una calculadora matemática avanzada para estudiantes universitarios.
+             Resuelve <strong>funciones</strong> y <strong>matrices</strong> con desarrollo paso a paso.</p>
+        </div>
+        <div class="cards">
+          <article class="card" data-goto="funciones">
+            <h3>📈 Módulo de Funciones</h3>
+            <p>Evaluación, dominio, rango, raíces, derivadas, integral y gráfica dinámica.</p>
+            <span class="link">Abrir módulo →</span>
+          </article>
+          <article class="card" data-goto="matrices">
+            <h3>🔢 Módulo de Matrices</h3>
+            <p>Operaciones básicas y avanzadas, determinante, inversa, valores propios y sistemas.</p>
+            <span class="link">Abrir módulo →</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- VISTA: FUNCIONES ---------- -->
+      <section id="view-funciones" class="view">
+        <h2>📈 Módulo de Funciones</h2>
+
+        <div class="panel">
+          <label for="funcInput">Ingresa la función f(x):</label>
+          <div class="input-row">
+            <span class="prefix">f(x) =</span>
+            <input id="funcInput" type="text" placeholder="2x+3   o   x^2-5x+6   o   sin(x)" autocomplete="off" />
+          </div>
+
+          <!-- Teclado matemático virtual -->
+          <div id="mathKeyboard" class="math-keyboard"></div>
+
+          <div class="input-row">
+            <label for="xValue" class="inline-label">Evaluar en x =</label>
+            <input id="xValue" type="number" value="2" step="any" />
+            <button id="btnAnalyze" class="btn primary">Analizar</button>
+          </div>
+
+          <div class="quick-examples">
+            <span>Ejemplos:</span>
+            <button class="chip" data-ex="2x+3">2x+3</button>
+            <button class="chip" data-ex="x^2-5x+6">x²−5x+6</button>
+            <button class="chip" data-ex="sin(x)">sin(x)</button>
+            <button class="chip" data-ex="log(x)">log(x)</button>
+            <button class="chip" data-ex="x^3-3x">x³−3x</button>
+          </div>
+        </div>
+
+        <!-- ---------- Reconocimiento desde imagen (Tesseract.js OCR) ---------- -->
+        <div class="panel">
+          <div class="ocr-head">
+            <h3>📷 Reconocer función desde imagen</h3>
+          </div>
+          <p class="hint">Sube una foto de la función (mejor impresa y nítida). Se reconoce en tu navegador con Tesseract.js (gratis, sin cuenta) y se carga en el campo f(x). El OCR de matemáticas es aproximado: revisa el resultado.</p>
+
+          <div class="ocr-body">
+            <div class="input-row">
+              <input id="ocrFile" type="file" accept="image/*" />
+              <button id="btnOcr" class="btn primary">Reconocer</button>
+            </div>
+            <img id="ocrPreview" class="ocr-preview hidden" alt="Vista previa de la imagen" />
+            <div id="ocrStatus" class="ocr-status"></div>
+          </div>
+        </div>
+
+        <div id="funcResult" class="result-area"></div>
+
+        <div class="panel graph-panel">
+          <div class="graph-toolbar">
+            <h3>Gráfica</h3>
+            <div class="zoom-controls">
+              <label>Rango X: </label>
+              <input id="xMin" type="number" value="-10" step="any" />
+              <input id="xMax" type="number" value="10" step="any" />
+              <button id="btnRedraw" class="btn">Redibujar</button>
+            </div>
+          </div>
+          <canvas id="graphCanvas" width="800" height="450"></canvas>
+        </div>
+
+        <div class="result-actions" id="funcActions"></div>
+      </section>
+
+      <!-- ---------- VISTA: MATRICES ---------- -->
+      <section id="view-matrices" class="view">
+        <h2>🔢 Módulo de Matrices</h2>
+
+        <div class="panel">
+          <h3>Configuración de matrices</h3>
+          <div class="matrix-config">
+            <div class="config-block">
+              <strong>Matriz A</strong>
+              <div class="dim-row">
+                <input id="aRows" type="number" min="1" max="8" value="2" /> ×
+                <input id="aCols" type="number" min="1" max="8" value="2" />
+                <button id="btnBuildA" class="btn">Crear A</button>
+              </div>
+              <div id="matrixA" class="matrix-grid"></div>
+            </div>
+            <div class="config-block">
+              <strong>Matriz B</strong>
+              <div class="dim-row">
+                <input id="bRows" type="number" min="1" max="8" value="2" /> ×
+                <input id="bCols" type="number" min="1" max="8" value="2" />
+                <button id="btnBuildB" class="btn">Crear B</button>
+              </div>
+              <div id="matrixB" class="matrix-grid"></div>
+            </div>
+          </div>
+
+          <div class="scalar-row">
+            <label for="scalarValue">Escalar k =</label>
+            <input id="scalarValue" type="number" value="2" step="any" />
+          </div>
+
+          <h4>Operaciones básicas</h4>
+          <div class="btn-group">
+            <button class="btn op" data-op="suma">A + B</button>
+            <button class="btn op" data-op="resta">A − B</button>
+            <button class="btn op" data-op="mult">A × B</button>
+            <button class="btn op" data-op="escalarA">k · A</button>
+            <button class="btn op" data-op="transA">Aᵀ</button>
+            <button class="btn op" data-op="transB">Bᵀ</button>
+          </div>
+
+          <h4>Operaciones avanzadas (sobre A)</h4>
+          <div class="btn-group">
+            <button class="btn op" data-op="det">Determinante</button>
+            <button class="btn op" data-op="inv">Inversa</button>
+            <button class="btn op" data-op="adj">Adjunta</button>
+            <button class="btn op" data-op="cof">Cofactores</button>
+            <button class="btn op" data-op="rango">Rango</button>
+            <button class="btn op" data-op="traza">Traza</button>
+            <button class="btn op" data-op="eigen">Valores/Vectores propios</button>
+          </div>
+
+          <h4>Sistemas de ecuaciones (matriz aumentada A | b)</h4>
+          <p class="hint">Usa A como coeficientes y el vector b de la derecha.</p>
+          <div class="vector-b">
+            <span>Vector b:</span>
+            <div id="vectorB" class="matrix-grid"></div>
+            <button id="btnBuildB2" class="btn">Generar b</button>
+          </div>
+          <div class="btn-group">
+            <button class="btn op" data-op="gauss">Gauss</button>
+            <button class="btn op" data-op="gaussjordan">Gauss-Jordan</button>
+            <button class="btn op" data-op="cramer">Cramer</button>
+            <button class="btn op" data-op="sysinv">Matriz inversa</button>
+          </div>
+        </div>
+
+        <div id="matrixResult" class="result-area"></div>
+        <div class="result-actions" id="matrixActions"></div>
+      </section>
+
+      <!-- ---------- VISTA: HISTORIAL ---------- -->
+      <section id="view-historial" class="view">
+        <h2>🕘 Historial</h2>
+        <div class="history-toolbar">
+          <button id="btnClearHistory" class="btn danger">Borrar historial</button>
+          <button id="btnExportHistory" class="btn">Descargar TXT</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- ---------- VISTA: ACERCA DE ---------- -->
+      <section id="view-acerca" class="view">
+        <h2>ℹ️ Acerca de</h2>
+        <div class="panel">
+          <p><strong>MathSolver Pro</strong> es una aplicación educativa que resuelve
+             ejercicios de funciones y matrices mostrando el procedimiento paso a paso.</p>
+          <ul>
+            <li>Frontend en HTML5, CSS3 y JavaScript puro.</li>
+            <li>Algoritmos de matrices implementados manualmente (sin librerías).</li>
+            <li>Gráficas dinámicas con Canvas.</li>
+            <li>Historial guardado en localStorage.</li>
+            <li>Exportar a PDF, copiar y descargar resultados.</li>
+          </ul>
+          <p class="muted">Proyecto con fines didácticos para estudiantes universitarios.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Notificación tipo toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Motor de OCR Tesseract.js (cargado por CDN, gratis y sin cuenta) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
